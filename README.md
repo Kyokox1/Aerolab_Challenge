@@ -6,6 +6,8 @@ Se debe crear una tienda de productos basada en puntos.
 # API
 Podés encontrar la documentación [acá](https://aerolabchallenge.docs.apiary.io/) y podés obtener una API key [acá](https://aerolab.co/coding-challenge)
 
+La API del reto dejó de responder. Por eso la tienda usa productos de ejemplo y guarda los puntos y el historial en el navegador. Para usar la API original, definí `VITE_USE_AEROLAB_API=true` y `VITE_API_KEY`.
+
 ## Definición funcional
 El usuario tiene una cantidad definida de puntos y cada producto vale una cantidad de puntos especifica.
 

@@ -1,94 +1,13 @@
-const HEADER = {
-	"Content-Type": "application/json",
-	Accept: "application/json",
-	Authorization: `Bearer ${import.meta.env.VITE_API_KEY}`
-};
+import * as aerolabApi from "./aerolabApi";
+import * as demoApi from "./demoApi";
 
-const URL_API = "https://coding-challenge-api.aerolab.co";
+// ? The Aerolab API no longer responds, so the demo data is the default
+const api = import.meta.env.VITE_USE_AEROLAB_API === "true" ? aerolabApi : demoApi;
 
-// ? get user parameters of the API
-export const getUser = async () => {
-	try {
-		const options = {
-			method: "GET",
-			headers: HEADER
-		};
-
-		const response = await fetch(`${URL_API}/user/me`, options);
-		const data = await response.json();
-
-		return data;
-	} catch (error) {
-		console.log(error);
-	}
-};
-
-// ? addPoints
-export const postPoints = async (points) => {
-	try {
-		const options = {
-			method: "POST",
-			body: JSON.stringify({ amount: points }),
-			headers: HEADER
-		};
-
-		const response = await fetch(`${URL_API}/user/points`, options);
-		const data = await response.json();
-
-		return data;
-	} catch (error) {
-		console.log(error);
-	}
-};
-
-// ? get products of the API
-export const getProducts = async () => {
-	try {
-		const options = {
-			method: "GET",
-			headers: HEADER
-		};
-
-		const response = await fetch(`${URL_API}/products`, options);
-		const data = await response.json();
-
-		return data;
-	} catch (error) {
-		console.log(error);
-	}
-};
-
-// ? buy products
-export const postRedeem = async (productId) => {
-	try {
-		const options = {
-			method: "POST",
-			body: JSON.stringify({ productId }),
-			headers: HEADER
-		};
-
-		const response = await fetch(`${URL_API}/redeem`, options);
-		const data = await response.json();
-
-		return data;
-	} catch (error) {
-		console.log(error);
-	}
-};
-
-// ? get product history
-export const getProductsHistory = async () => {
-	try {
-		const options = {
-			method: "GET",
-			headers: HEADER
-		};
-
-		const response = await fetch(`${URL_API}/user/history`, options);
-		const data = await response.json();
-
-		return data;
-	} catch (error) {
-		console.log(error);
-	}
-};
+export const {
+	getUser,
+	postPoints,
+	getProducts,
+	postRedeem,
+	getProductsHistory
+} = api;

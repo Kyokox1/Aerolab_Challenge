@@ -16,10 +16,10 @@ const productHistorySlice = createSlice({
 		},
 		fetchProductsHistoryCompleted(state, action) {
 			state.isLoading = false;
-			state.data = action.payload;
+			state.data = Array.isArray(action.payload) ? action.payload : [];
 		},
 		fetchProductsHistoryError(state, action) {
-			state.isLoading = true;
+			state.isLoading = false;
 			state.error = action.payload;
 		}
 	}

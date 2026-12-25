@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { postRedeem } from "../../services/api";
-import { fetchProductsError } from "./products";
 
 const initialState = {
 	data: {},
@@ -31,7 +30,7 @@ export const addProducts = (productId) => async (dispatch) => {
 		dispatch(fetchRedeemProductsStart());
 		dispatch(fetchRedeemProductsComplete(await postRedeem(productId)));
 	} catch (error) {
-		dispatch(fetchProductsError(error));
+		dispatch(fetchRedeemProductsError(error));
 	}
 };
 

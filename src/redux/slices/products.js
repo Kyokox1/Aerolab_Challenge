@@ -15,7 +15,7 @@ export const productsSlice = createSlice({
 			state.isLoading = true;
 		},
 		fetchProductsComplete(state, action) {
-			state.data = action.payload;
+			state.data = Array.isArray(action.payload) ? action.payload : [];
 			state.isLoading = false;
 		},
 		fetchProductsError(state, action) {
